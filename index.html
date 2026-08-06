@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RK Shop | Tea &amp; Snacks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root{
+    --cream:#fdf6ec;
+    --cream-alt:#f7ecdb;
+    --card:#ffffff;
+    --terracotta:#c1673b;
+    --terracotta-dark:#a34f2b;
+    --olive:#586b4a;
+    --text:#3a2c22;
+    --text-dim:#8a7a6c;
+    --border:#e8dcc8;
+    --danger:#b5453a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background: var(--cream);
+    color: var(--text);
+    font-family:'Poppins', sans-serif;
+    line-height:1.6;
+    padding-bottom: 90px;
+  }
+  h1,h2,h3{font-family:'Fraunces', serif;}
+  a{color:var(--terracotta-dark); text-decoration:none;}
+
+  header{
+    position:sticky; top:0; z-index:50;
+    background: rgba(253,246,236,0.95);
+    backdrop-filter: blur(6px);
+    border-bottom:1px solid var(--border);
+    padding:14px 20px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand .logo{font-size:1.8rem;}
+  .brand h1{font-size:1.25rem; color:var(--terracotta-dark);}
+  nav{display:flex; gap:14px; flex-wrap:wrap;}
+  nav a{font-size:0.85rem; color:var(--text-dim); transition:color .2s;}
+  nav a:hover{color:var(--terracotta-dark);}
+
+  #dailyBanner{
+    background: var(--olive);
+    color:#fdf6ec;
+    padding:10px 20px; font-size:0.9rem;
+    display:flex; align-items:center; justify-content:center; gap:12px; text-align:center;
+    position:relative;
+  }
+  #dailyBanner button{
+    background:none; border:none; color:#fdf6ec; cursor:pointer; font-size:1rem; opacity:0.8;
+    position:absolute; right:16px;
+  }
+
+  .hero{text-align:center; padding:50px 20px 30px; background: linear-gradient(180deg, var(--cream-alt), var(--cream));}
+  .hero h2{font-size:2.1rem; color:var(--terracotta-dark); margin-bottom:8px;}
+  .hero p{color:var(--text-dim); max-width:480px; margin:0 auto;}
+
+  section{padding:36px 20px; max-width:960px; margin:0 auto;}
+  .section-title{text-align:center; margin-bottom:24px;}
+  .section-title h2{font-size:1.5rem; color:var(--terracotta-dark);}
+  .section-title span{color:var(--text-dim); font-size:0.85rem;}
+
+  .category{margin-bottom:26px;}
+  .category h3{color:var(--olive); font-size:1.05rem; margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:6px;}
+  .menu-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:14px;}
+  .item-card{
+    background: var(--card); border:1px solid var(--border); border-radius:14px; padding:14px;
+    text-align:center; transition: transform .2s, box-shadow .2s;
+  }
+  .item-card:hover{transform: translateY(-3px); box-shadow:0 8px 18px rgba(0,0,0,0.08); border-color:var(--terracotta);}
+  .item-icon{
+    width:64px; height:64px; border-radius:50%; margin:0 auto 10px;
+    display:flex; align-items:center; justify-content:center; font-size:2rem;
+    background: var(--cream-alt); overflow:hidden; border:1px solid var(--border);
+  }
+  .item-icon img{width:100%; height:100%; object-fit:cover;}
+  .item-card .price{color:var(--terracotta-dark); font-weight:600; font-size:1.05rem; display:block; margin-bottom:2px;}
+  .item-card .label{font-size:0.75rem; color:var(--text-dim); display:block; margin-bottom:10px; min-height:14px;}
+  .qty-row{display:flex; align-items:center; justify-content:center; gap:8px; margin-bottom:8px;}
+  .qty-row button{
+    width:26px; height:26px; border-radius:50%; border:1px solid var(--border); background:var(--cream-alt);
+    color:var(--text); cursor:pointer; font-size:0.9rem;
+  }
+  .qty-row span{min-width:18px; text-align:center; font-size:0.9rem;}
+  .item-card .add-btn{
+    width:100%; padding:8px; border-radius:8px; border:1px solid var(--terracotta);
+    background:transparent; color:var(--terracotta-dark); font-size:0.8rem; cursor:pointer; transition:.2s;
+  }
+  .item-card .add-btn:hover{background:var(--terracotta); color:#fff;}
+
+  .stamp-box{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; text-align:center;}
+  .stamp-box p.info{color:var(--text-dim); font-size:0.85rem; margin-bottom:16px;}
+  .stamps{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:16px;}
+  .stamp{width:40px; height:40px; border-radius:50%; border:2px dashed var(--border); display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--text-dim);}
+  .stamp.filled{border:2px solid var(--terracotta); background: rgba(193,103,59,0.12); color:var(--terracotta-dark);}
+  .stamp-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap;}
+
+  .btn{padding:9px 16px; border-radius:8px; border:1px solid var(--terracotta); background:transparent; color:var(--terracotta-dark); font-size:0.83rem; cursor:pointer; transition:.2s;}
+  .btn:hover{background:var(--terracotta); color:#fff;}
+  .btn.secondary{border-color:var(--border); color:var(--text-dim);}
+  .btn.secondary:hover{background:var(--border); color:var(--text);}
+  .btn.danger{border-color:var(--danger); color:var(--danger);}
+  .btn.danger:hover{background:var(--danger); color:#fff;}
+  .btn.olive{border-color:var(--olive); color:var(--olive);}
+  .btn.olive:hover{background:var(--olive); color:#fff;}
+
+  .about-box{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px; color:var(--text-dim); text-align:center;}
+
+  .contact-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(190px,1fr)); gap:14px;}
+  .contact-card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:16px; text-align:center;}
+  .contact-card .ic{font-size:1.3rem; margin-bottom:6px;}
+  .contact-card h4{font-size:0.9rem; color:var(--terracotta-dark); margin-bottom:4px;}
+  .contact-card p{font-size:0.82rem; color:var(--text-dim);}
+
+  /* Tabs (History) */
+  .tabs{display:flex; gap:8px; justify-content:center; margin-bottom:18px; flex-wrap:wrap;}
+  .tab-btn{padding:7px 14px; border-radius:20px; border:1px solid var(--border); background:var(--card); color:var(--text-dim); font-size:0.8rem; cursor:pointer;}
+  .tab-btn.active{background:var(--terracotta); border-color:var(--terracotta); color:#fff;}
+  .history-summary{display:flex; justify-content:center; gap:24px; margin-bottom:16px; flex-wrap:wrap;}
+  .history-summary div{background:var(--card); border:1px solid var(--border); border-radius:10px; padding:10px 18px; text-align:center;}
+  .history-summary .num{font-size:1.2rem; font-weight:600; color:var(--terracotta-dark); display:block;}
+  .history-summary .lbl{font-size:0.72rem; color:var(--text-dim);}
+  table{width:100%; border-collapse:collapse; background:var(--card); border-radius:10px; overflow:hidden; font-size:0.82rem;}
+  th,td{padding:8px 10px; border-bottom:1px solid var(--border); text-align:left;}
+  th{background:var(--cream-alt); color:var(--olive); font-weight:600;}
+  .table-wrap{overflow-x:auto; margin-bottom:14px;}
+  .empty-msg{text-align:center; color:var(--text-dim); font-size:0.85rem; padding:20px 0;}
+
+  /* Admin */
+  .admin-block{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-bottom:18px;}
+  .admin-block h3{color:var(--olive); font-size:1rem; margin-bottom:12px;}
+  .admin-row{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;}
+  .admin-row .thumb{width:40px; height:40px; border-radius:8px; overflow:hidden; background:var(--cream-alt); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;}
+  .admin-row .thumb img{width:100%; height:100%; object-fit:cover;}
+  .admin-row input[type=text], .admin-row input[type=number]{
+    padding:6px 8px; border:1px solid var(--border); border-radius:6px; font-size:0.8rem; font-family:inherit; width:90px;
+  }
+  .admin-row .grow{flex:1; min-width:80px;}
+  .admin-form{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px;}
+  .admin-form label{font-size:0.78rem; color:var(--text-dim);}
+  .field-group{display:flex; flex-direction:column; gap:4px;}
+  select{padding:6px 8px; border:1px solid var(--border); border-radius:6px; font-size:0.8rem; font-family:inherit;}
+
+  /* Order panel */
+  #orderToggle{
+    position:fixed; bottom:20px; right:20px; z-index:60;
+    background:var(--terracotta); color:#fff; border:none;
+    padding:14px 18px; border-radius:30px; font-weight:600; font-size:0.9rem; cursor:pointer;
+    box-shadow:0 6px 16px rgba(0,0,0,0.2); display:flex; align-items:center; gap:8px;
+  }
+  #orderPanel{
+    position:fixed; bottom:0; right:0; left:0; max-width:440px; margin-left:auto;
+    background:var(--cream-alt); border-top:1px solid var(--border); border-left:1px solid var(--border);
+    border-top-left-radius:16px; padding:20px; z-index:70;
+    transform: translateY(110%); transition: transform .3s ease; max-height:80vh; overflow-y:auto;
+  }
+  #orderPanel.open{transform: translateY(0);}
+  #orderPanel h3{color:var(--terracotta-dark); margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;}
+  #orderPanel h3 span{cursor:pointer; font-size:1.2rem; color:var(--text-dim);}
+  .order-item{display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid var(--border); font-size:0.85rem; gap:8px;}
+  .order-item .oi-name{flex:1;}
+  .order-item button{background:none; border:none; color:var(--danger); cursor:pointer; font-size:1rem;}
+  .order-empty{color:var(--text-dim); font-size:0.85rem; text-align:center; padding:16px 0;}
+  .order-total{display:flex; justify-content:space-between; margin-top:12px; font-weight:600; color:var(--terracotta-dark);}
+  .pay-options{display:flex; gap:10px; margin:14px 0;}
+  .pay-options label{
+    flex:1; text-align:center; padding:10px; border:1px solid var(--border); border-radius:8px; cursor:pointer; font-size:0.82rem;
+  }
+  .pay-options input{margin-right:6px;}
+  #qrBox{text-align:center; margin:14px 0; display:none;}
+  #qrBox #qrcode{display:inline-block; padding:10px; background:#fff; border-radius:10px;}
+  #qrBox p{font-size:0.78rem; color:var(--text-dim); margin-top:6px;}
+
+  footer{text-align:center; padding:28px 20px; color:var(--text-dim); font-size:0.8rem; border-top:1px solid var(--border);}
+  footer .reset-link{display:inline-block; margin-top:8px; color:var(--danger); font-size:0.75rem; cursor:pointer;}
+
+  @media(max-width:480px){
+    .hero h2{font-size:1.7rem;}
+    nav{gap:8px;}
+    nav a{font-size:0.78rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><span class="logo">🍵</span><h1>RK Shop</h1></div>
+  <nav>
+    <a href="#menu">Menu</a>
+    <a href="#stamps">Stamps</a>
+    <a href="#history">Sales</a>
+    <a href="#admin">Admin</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div id="dailyBanner">
+  <span id="bannerText">✨ Today's Special: Hot Samosa + Black Tea combo!</span>
+  <button onclick="dismissBanner()">✕</button>
+</div>
+
+<section class="hero">
+  <h2>RK Shop</h2>
+  <p>Warm brews, crisp snacks, honest prices. Fresh tea, coffee and evening snacks, made the way you like it.</p>
+</section>
+
+<section id="menu">
+  <div class="section-title"><h2>Our Menu</h2><span>Set quantity, then tap "Add" to place it in your order</span></div>
+  <div id="menuCategories"></div>
+</section>
+
+<section id="stamps">
+  <div class="section-title"><h2>Loyalty Stamp Card</h2><span>Collect 5 stamps, get your 6th order free!</span></div>
+  <div class="stamp-box">
+    <p class="info">A stamp is added automatically each time you complete an order.</p>
+    <div class="stamps" id="stampGrid"></div>
+    <div class="stamp-actions">
+      <button class="btn" onclick="addStamp()">+ Add Stamp</button>
+      <button class="btn secondary" onclick="resetStamps()">Reset Card</button>
+    </div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="section-title"><h2>Sales History</h2><span>Track daily and monthly sales, and download records</span></div>
+  <div class="tabs">
+    <button class="tab-btn active" data-range="today" onclick="switchHistoryTab('today')">Today</button>
+    <button class="tab-btn" data-range="month" onclick="switchHistoryTab('month')">This Month</button>
+    <button class="tab-btn" data-range="all" onclick="switchHistoryTab('all')">All Time</button>
+  </div>
+  <div class="history-summary">
+    <div><span class="num" id="histCount">0</span><span class="lbl">Transactions</span></div>
+    <div><span class="num" id="histTotal">₹0</span><span class="lbl">Revenue</span></div>
+  </div>
+  <div class="table-wrap">
+    <table id="historyTable">
+      <thead><tr><th>Date &amp; Time</th><th>Items</th><th>Payment</th><th>Total</th></tr></thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+    <div class="empty-msg" id="historyEmpty" style="display:none;">No transactions in this range yet.</div>
+  </div>
+  <div style="text-align:center;">
+    <button class="btn olive" onclick="downloadCSV()">⬇ Download CSV (current view)</button>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-title"><h2>About Us</h2></div>
+  <div class="about-box">
+    <p>RK Shop started as a small tea counter with one simple goal — serve a genuinely good cup and a hot snack, every single time.
+    Whether you're stopping by for a quick tea or grabbing an evening bajji, we want this to feel like your regular spot.</p>
+  </div>
+</section>
+
+<section id="admin">
+  <div class="section-title"><h2>Admin — Menu &amp; Payment Settings</h2><span>Edit prices, add new items, and set your payment QR</span></div>
+
+  <div class="admin-block">
+    <h3>UPI / QR Payment Setup</h3>
+    <div class="admin-form">
+      <div class="field-group">
+        <label>Your UPI ID (e.g. rkshop@upi)</label>
+        <input type="text" id="upiInput" placeholder="yourname@bank">
+      </div>
+      <div class="field-group">
+        <label>Shop name on QR</label>
+        <input type="text" id="upiNameInput" placeholder="RK Shop">
+      </div>
+      <button class="btn" onclick="saveUpiSettings()" style="align-self:flex-end;">Save</button>
+    </div>
+    <p style="font-size:0.75rem; color:var(--text-dim); margin-top:8px;">This generates a scannable UPI QR at checkout for the exact order amount. Leave blank to only offer Cash.</p>
+  </div>
+
+  <div class="admin-block">
+    <h3>Edit Menu Items</h3>
+    <div id="adminMenuList"></div>
+  </div>
+
+  <div class="admin-block">
+    <h3>Add New Item (Photo + Price)</h3>
+    <div class="admin-form">
+      <div class="field-group">
+        <label>Photo</label>
+        <input type="file" id="newItemPhoto" accept="image/*">
+      </div>
+      <div class="field-group">
+        <label>Price (₹)</label>
+        <input type="number" id="newItemPrice" placeholder="e.g. 10" style="width:90px;">
+      </div>
+      <div class="field-group">
+        <label>Category</label>
+        <select id="newItemCategory">
+          <option value="Beverages">Beverages</option>
+          <option value="Snacks">Snacks</option>
+        </select>
+      </div>
+      <div class="field-group">
+        <label>Label (optional)</label>
+        <input type="text" id="newItemLabel" placeholder="optional">
+      </div>
+      <button class="btn" onclick="addNewItem()" style="align-self:flex-end;">+ Add Item</button>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-title"><h2>Visit Us</h2></div>
+  <div class="contact-grid">
+    <div class="contact-card"><div class="ic">📍</div><h4>Address</h4><p>Your Shop Address Here, City, State</p></div>
+    <div class="contact-card"><div class="ic">📞</div><h4>Phone</h4><p>+91 00000 00000</p></div>
+    <div class="contact-card"><div class="ic">🕒</div><h4>Hours</h4><p>Mon–Sun: 8:00 AM – 9:00 PM</p></div>
+  </div>
+</section>
+
+<footer>
+  <div>© <span id="year"></span> RK Shop. All rights reserved.</div>
+  <span class="reset-link" onclick="resetAllData()">Clear all saved app data (menu, sales, stamps)</span>
+</footer>
+
+<button id="orderToggle" onclick="toggleOrderPanel()">🧾 Order (<span id="orderCount">0</span>)</button>
+<div id="orderPanel">
+  <h3>Your Order <span onclick="toggleOrderPanel()">✕</span></h3>
+  <div id="orderItems"></div>
+  <div class="order-total" id="orderTotal" style="display:none;"><span>Total</span><span id="orderTotalPrice">₹0</span></div>
+
+  <div class="pay-options" id="payOptions" style="display:none;">
+    <label><input type="radio" name="payMethod" value="Cash" checked onchange="onPayMethodChange()"> Cash</label>
+    <label><input type="radio" name="payMethod" value="QR" onchange="onPayMethodChange()"> QR / UPI</label>
+  </div>
+  <div id="qrBox">
+    <div id="qrcode"></div>
+    <p>Scan to pay the exact order total</p>
+  </div>
+
+  <div style="margin-top:14px; display:flex; gap:10px;">
+    <button class="btn secondary" style="flex:1;" onclick="clearOrder()">Clear</button>
+    <button class="btn" style="flex:1;" onclick="completeOrder()">Complete Order</button>
+  </div>
+</div>
+
+<script>
+/* ============================
+   DEFAULT MENU (editable via Admin panel; overrides persist in localStorage)
+   ============================ */
+const DEFAULT_MENU = [
+  { id:'tea',      label:'Tea',           price:20, icon:'🍵', category:'Beverages' },
+  { id:'coffee',   label:'Coffee',        price:20, icon:'☕', category:'Beverages' },
+  { id:'blacktea', label:'Black Tea',     price:10, icon:'🫖', category:'Beverages' },
+  { id:'lemontea', label:'Lemon Tea',     price:15, icon:'🍋', category:'Beverages' },
+  { id:'milk',     label:'Milk (1 Litre)',price:40, icon:'🥛', category:'Beverages' },
+  { id:'biscuit',  label:'Biscuit',       price:10, icon:'🍪', category:'Snacks' },
+  { id:'samosa',   label:'Samosa',        price:10, icon:'🥟', category:'Snacks' },
+  { id:'bajji',    label:'Onion Bajji',   price:5,  icon:'🧅', category:'Snacks' },
+  { id:'vada',     label:'Vada',          price:5,  icon:'🍩', category:'Snacks' },
+  { id:'bonda',    label:'Bonda',         price:5,  icon:'🟤', category:'Snacks' }
+];
+
+const KEYS = {
+  menu:'rkshop_menu',
+  order:'rkshop_order',
+  stamps:'rkshop_stamps',
+  transactions:'rkshop_transactions',
+  upi:'rkshop_upi',
+  upiName:'rkshop_upi_name',
+  bannerDismissed:'rkshop_banner_dismissed_' + new Date().toDateString()
+};
+
+document.getElementById('year').textContent = new Date().getFullYear();
+if (localStorage.getItem(KEYS.bannerDismissed) === 'true'){
+  document.getElementById('dailyBanner').style.display = 'none';
+}
+function dismissBanner(){
+  document.getElementById('dailyBanner').style.display = 'none';
+  localStorage.setItem(KEYS.bannerDismissed, 'true');
+}
+
+/* ---------- Menu data ---------- */
+function getMenu(){
+  const raw = localStorage.getItem(KEYS.menu);
+  return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_MENU));
+}
+function saveMenu(menu){
+  localStorage.setItem(KEYS.menu, JSON.stringify(menu));
+  renderMenu();
+  renderAdminMenu();
+}
+
+function iconHtml(icon){
+  if (icon && icon.startsWith('data:image')) return `<img src="${icon}">`;
+  return icon || '❔';
+}
+
+/* ---------- Menu rendering (customer view) ---------- */
+let draftQty = {}; // temp qty selector per item before adding to cart
+
+function renderMenu(){
+  const menu = getMenu();
+  const categories = [...new Set(menu.map(i => i.category || 'Other'))];
+  const wrap = document.getElementById('menuCategories');
+  wrap.innerHTML = '';
+  categories.forEach(cat => {
+    const items = menu.filter(i => (i.category || 'Other') === cat);
+    const block = document.createElement('div');
+    block.className = 'category';
+    block.innerHTML = `<h3>${cat}</h3><div class="menu-grid">${items.map(i => itemCardHtml(i)).join('')}</div>`;
+    wrap.appendChild(block);
+  });
+}
+function itemCardHtml(item){
+  if (!(item.id in draftQty)) draftQty[item.id] = 1;
+  return `
+    <div class="item-card">
+      <div class="item-icon">${iconHtml(item.icon)}</div>
+      <span class="price">₹${item.price}</span>
+      <span class="label">${item.label || ''}</span>
+      <div class="qty-row">
+        <button onclick="changeDraftQty('${item.id}',-1)">−</button>
+        <span id="qty-${item.id}">${draftQty[item.id]}</span>
+        <button onclick="changeDraftQty('${item.id}',1)">+</button>
+      </div>
+      <button class="add-btn" onclick="addToOrder('${item.id}')">Add</button>
+    </div>
+  `;
+}
+function changeDraftQty(id, delta){
+  draftQty[id] = Math.max(1, (draftQty[id] || 1) + delta);
+  document.getElementById('qty-' + id).textContent = draftQty[id];
+}
+
+/* ---------- Order / Cart ---------- */
+function getOrder(){ return JSON.parse(localStorage.getItem(KEYS.order) || '[]'); }
+function saveOrder(order){ localStorage.setItem(KEYS.order, JSON.stringify(order)); renderOrder(); }
+
+function addToOrder(itemId){
+  const menu = getMenu();
+  const item = menu.find(i => i.id === itemId);
+  if (!item) return;
+  const qty = draftQty[itemId] || 1;
+  const order = getOrder();
+  const existing = order.find(o => o.itemId === itemId);
+  if (existing) existing.qty += qty;
+  else order.push({ itemId: item.id, label: item.label, price: item.price, qty });
+  saveOrder(order);
+  draftQty[itemId] = 1;
+  document.getElementById('qty-' + itemId).textContent = 1;
+}
+function changeOrderQty(idx, delta){
+  const order = getOrder();
+  order[idx].qty += delta;
+  if (order[idx].qty <= 0) order.splice(idx,1);
+  saveOrder(order);
+}
+function removeFromOrder(idx){
+  const order = getOrder();
+  order.splice(idx,1);
+  saveOrder(order);
+}
+function clearOrder(){ saveOrder([]); document.getElementById('qrBox').style.display='none'; }
+
+function renderOrder(){
+  const order = getOrder();
+  const container = document.getElementById('orderItems');
+  const totalBox = document.getElementById('orderTotal');
+  const payOptions = document.getElementById('payOptions');
+  document.getElementById('orderCount').textContent = order.reduce((s,o)=>s+o.qty,0);
+
+  if (order.length === 0){
+    container.innerHTML = '<div class="order-empty">Your order is empty.</div>';
+    totalBox.style.display = 'none';
+    payOptions.style.display = 'none';
+    document.getElementById('qrBox').style.display = 'none';
+    return;
+  }
+  container.innerHTML = order.map((o, idx) => `
+    <div class="order-item">
+      <span class="oi-name">${o.label || 'Item'} × ${o.qty} — ₹${o.price * o.qty}</span>
+      <button onclick="changeOrderQty(${idx},-1)">−</button>
+      <button onclick="changeOrderQty(${idx},1)">+</button>
+      <button onclick="removeFromOrder(${idx})">✕</button>
+    </div>
+  `).join('');
+  const total = order.reduce((s,o)=> s + o.price*o.qty, 0);
+  document.getElementById('orderTotalPrice').textContent = '₹' + total;
+  totalBox.style.display = 'flex';
+  payOptions.style.display = 'flex';
+  onPayMethodChange();
+}
+renderOrder();
+
+function toggleOrderPanel(){ document.getElementById('orderPanel').classList.toggle('open'); }
+
+/* ---------- Payment ---------- */
+function getUpi(){ return localStorage.getItem(KEYS.upi) || ''; }
+function getUpiName(){ return localStorage.getItem(KEYS.upiName) || 'RK Shop'; }
+function saveUpiSettings(){
+  localStorage.setItem(KEYS.upi, document.getElementById('upiInput').value.trim());
+  localStorage.setItem(KEYS.upiName, document.getElementById('upiNameInput').value.trim() || 'RK Shop');
+  alert('Payment settings saved.');
+  onPayMethodChange();
+}
+document.getElementById('upiInput').value = getUpi();
+document.getElementById('upiNameInput').value = getUpiName();
+
+function onPayMethodChange(){
+  const method = document.querySelector('input[name=payMethod]:checked')?.value;
+  const qrBox = document.getElementById('qrBox');
+  if (method === 'QR'){
+    const upi = getUpi();
+    if (!upi){
+      alert('Set your UPI ID in the Admin section first.');
+      document.querySelector('input[name=payMethod][value=Cash]').checked = true;
+      qrBox.style.display = 'none';
+      return;
+    }
+    const order = getOrder();
+    const total = order.reduce((s,o)=> s + o.price*o.qty, 0);
+    const upiUri = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(getUpiName())}&am=${total}&cu=INR`;
+    document.getElementById('qrcode').innerHTML = '';
+    new QRCode(document.getElementById('qrcode'), { text: upiUri, width:160, height:160 });
+    qrBox.style.display = 'block';
+  } else {
+    qrBox.style.display = 'none';
+  }
+}
+
+/* ---------- Complete Order -> Transaction log ---------- */
+function getTransactions(){ return JSON.parse(localStorage.getItem(KEYS.transactions) || '[]'); }
+function saveTransactions(list){ localStorage.setItem(KEYS.transactions, JSON.stringify(list)); }
+
+function completeOrder(){
+  const order = getOrder();
+  if (order.length === 0){ alert('Your order is empty.'); return; }
+  const method = document.querySelector('input[name=payMethod]:checked')?.value || 'Cash';
+  const total = order.reduce((s,o)=> s + o.price*o.qty, 0);
+  const tx = { id: Date.now(), ts: new Date().toISOString(), items: order, total, payment: method };
+  const list = getTransactions();
+  list.push(tx);
+  saveTransactions(list);
+  clearOrder();
+  addStamp();
+  renderHistory();
+  alert('Order completed! Total ₹' + total + ' (' + method + ')');
+  toggleOrderPanel();
+}
+
+/* ---------- Stamp card ---------- */
+const MAX_STAMPS = 5;
+function getStamps(){ return parseInt(localStorage.getItem(KEYS.stamps) || '0', 10); }
+function saveStamps(count){
+  if (count > MAX_STAMPS){ alert('🎉 Card complete! Free item earned — card reset.'); count = 0; }
+  localStorage.setItem(KEYS.stamps, count);
+  renderStamps();
+}
+function addStamp(){ saveStamps(getStamps() + 1); }
+function resetStamps(){ if (confirm('Reset your stamp card?')) saveStamps(0); }
+function renderStamps(){
+  const grid = document.getElementById('stampGrid');
+  const count = getStamps();
+  grid.innerHTML = '';
+  for (let i=0;i<MAX_STAMPS;i++){
+    const s = document.createElement('div');
+    s.className = 'stamp' + (i < count ? ' filled' : '');
+    s.textContent = i < count ? '★' : '';
+    grid.appendChild(s);
+  }
+}
+renderStamps();
+
+/* ---------- Sales History ---------- */
+let currentRange = 'today';
+function switchHistoryTab(range){
+  currentRange = range;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.range === range));
+  renderHistory();
+}
+function filteredTransactions(){
+  const list = getTransactions();
+  const now = new Date();
+  if (currentRange === 'today'){
+    return list.filter(t => new Date(t.ts).toDateString() === now.toDateString());
+  }
+  if (currentRange === 'month'){
+    return list.filter(t => {
+      const d = new Date(t.ts);
+      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+    });
+  }
+  return list;
+}
+function renderHistory(){
+  const list = filteredTransactions().sort((a,b)=> new Date(b.ts) - new Date(a.ts));
+  document.getElementById('histCount').textContent = list.length;
+  document.getElementById('histTotal').textContent = '₹' + list.reduce((s,t)=>s+t.total,0);
+  const body = document.getElementById('historyBody');
+  const empty = document.getElementById('historyEmpty');
+  if (list.length === 0){
+    body.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  body.innerHTML = list.map(t => `
+    <tr>
+      <td>${new Date(t.ts).toLocaleString()}</td>
+      <td>${t.items.map(i => (i.label||'Item') + ' ×' + i.qty).join(', ')}</td>
+      <td>${t.payment}</td>
+      <td>₹${t.total}</td>
+    </tr>
+  `).join('');
+}
+renderHistory();
+
+function downloadCSV(){
+  const list = filteredTransactions().sort((a,b)=> new Date(a.ts) - new Date(b.ts));
+  if (list.length === 0){ alert('No transactions to export in this view.'); return; }
+  let csv = 'Date,Time,Items,Payment,Total\n';
+  list.forEach(t => {
+    const d = new Date(t.ts);
+    const items = t.items.map(i => (i.label||'Item') + ' x' + i.qty).join('; ').replace(/,/g,';');
+    csv += `${d.toLocaleDateString()},${d.toLocaleTimeString()},"${items}",${t.payment},${t.total}\n`;
+  });
+  const blob = new Blob([csv], { type:'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `rkshop-sales-${currentRange}-${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+/* ---------- Admin: edit / add menu items ---------- */
+function renderAdminMenu(){
+  const menu = getMenu();
+  const wrap = document.getElementById('adminMenuList');
+  wrap.innerHTML = menu.map((item, idx) => `
+    <div class="admin-row">
+      <div class="thumb">${iconHtml(item.icon)}</div>
+      <input type="text" class="grow" value="${item.label || ''}" placeholder="label (optional)" onchange="updateItemField(${idx}, 'label', this.value)">
+      <input type="number" value="${item.price}" onchange="updateItemField(${idx}, 'price', parseFloat(this.value) || 0)">
+      <select onchange="updateItemField(${idx}, 'category', this.value)">
+        <option value="Beverages" ${item.category==='Beverages'?'selected':''}>Beverages</option>
+        <option value="Snacks" ${item.category==='Snacks'?'selected':''}>Snacks</option>
+      </select>
+      <input type="file" accept="image/*" onchange="updateItemPhoto(${idx}, this)">
+      <button class="btn danger" onclick="deleteItem(${idx})">Delete</button>
+    </div>
+  `).join('');
+}
+function updateItemField(idx, field, value){
+  const menu = getMenu();
+  menu[idx][field] = value;
+  saveMenu(menu);
+}
+function updateItemPhoto(idx, input){
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const menu = getMenu();
+    menu[idx].icon = e.target.result;
+    saveMenu(menu);
+  };
+  reader.readAsDataURL(file);
+}
+function deleteItem(idx){
+  if (!confirm('Delete this item?')) return;
+  const menu = getMenu();
+  menu.splice(idx,1);
+  saveMenu(menu);
+}
+function addNewItem(){
+  const priceInput = document.getElementById('newItemPrice');
+  const price = parseFloat(priceInput.value);
+  const fileInput = document.getElementById('newItemPhoto');
+  const category = document.getElementById('newItemCategory').value;
+  const label = document.getElementById('newItemLabel').value.trim();
+  if (!price || price <= 0){ alert('Please enter a valid price.'); return; }
+
+  const menu = getMenu();
+  const newItem = { id: 'item_' + Date.now(), label: label, price: price, icon: '🆕', category: category };
+
+  function finish(){
+    menu.push(newItem);
+    saveMenu(menu);
+    priceInput.value = '';
+    fileInput.value = '';
+    document.getElementById('newItemLabel').value = '';
+    alert('Item added to menu.');
+  }
+
+  if (fileInput.files[0]){
+    const reader = new FileReader();
+    reader.onload = e => { newItem.icon = e.target.result; finish(); };
+    reader.readAsDataURL(fileInput.files[0]);
+  } else {
+    finish();
+  }
+}
+
+renderMenu();
+renderAdminMenu();
+
+/* ---------- Full Reset ---------- */
+function resetAllData(){
+  if (confirm('This clears menu edits, sales history, order list, stamps, and payment settings. Continue?')){
+    Object.values(KEYS).forEach(k => localStorage.removeItem(k));
+    location.reload();
+  }
+}
+</script>
+
+</body>
+</html>
